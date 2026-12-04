@@ -177,5 +177,26 @@ print("Integral PSD     :", hasil["daya_psd"])
 ---
 
 ## Sumber Data & Referensi
-1. Modul Mata Kuliah Digital Signal Processing: `Auto Korelasi Materi.pdf` & `PSD Materi.pdf`, Universitas Padjadjaran.
-2. **SILSO World Data Center** — *International Sunspot Number Version 2.0* (`SN_y_tot_V2.0.csv` & `SN_m_tot_V2.0.csv`), Royal Observatory of Belgium, Brussels: https://www.sidc.be/SILSO/datafiles
+
+### Sumber Data Observasi
+1. **SILSO World Data Center (2026)** — *The International Sunspot Number (Version 2.0): Yearly Mean (`SN_y_tot_V2.0.csv`, 1700–2025) & Monthly Mean (`SN_m_tot_V2.0.csv`, Jan 1749–Nov 2026)*, Royal Observatory of Belgium, Brussels. Tersedia di: https://www.sidc.be/SILSO/datafiles
+
+### Modul Mata Kuliah
+2. Modul Mata Kuliah Pemrosesan Sinyal Digital untuk Sensor dan Citra: `Auto Korelasi Materi.pdf` & `PSD Materi.pdf`, Program Studi Fisika, FMIPA Universitas Padjadjaran.
+
+### Referensi Fisika Matahari, Siklus Bintik Matahari, & Angin Matahari
+3. **Lazar, M. (ed.) (2012)** *Exploring the Solar Wind*. Rijeka: InTech. ISBN 978-953-51-0339-4. DOI: https://doi.org/10.5772/2079
+4. **Visakh Kumar, U.L. & Kurian, P.J. (2012)** 'Solar wind: origin, properties and impact on Earth', dalam Lazar, M. (ed.) *Exploring the Solar Wind*. Rijeka: InTech, hlm. 29–46.
+5. **Wang, X., Klecker, B. & Wurz, P. (2012)** 'Solar wind composition associated with the solar activity', dalam Lazar, M. (ed.) *Exploring the Solar Wind*. Rijeka: InTech, hlm. 49–68.
+6. **Tlatov, A.G. & Filippov, B.P. (2012)** 'Impact of the large-scale solar magnetic field on the solar corona and solar wind', dalam Lazar, M. (ed.) *Exploring the Solar Wind*. Rijeka: InTech, hlm. 261–284.
+7. **Kudela, K. (2012)** 'Variability of low energy cosmic rays near Earth', dalam Lazar, M. (ed.) *Exploring the Solar Wind*. Rijeka: InTech, hlm. 285–314.
+8. **Hathaway, D.H. (2015)** 'The solar cycle', *Living Reviews in Solar Physics*, 12(1), hlm. 1–87.
+
+### Referensi Pemrosesan Sinyal Digital & Analisis Spektral
+9. **Blackman, R.B. & Tukey, J.W. (1958)** *The Measurement of Power Spectra from the Point of View of Communications Engineering*. New York: Dover Publications.
+10. **Harris, F.J. (1978)** 'On the use of windows for harmonic analysis with the discrete Fourier transform', *Proceedings of the IEEE*, 66(1), hlm. 51–83.
+11. **Kay, S.M. (1988)** *Modern Spectral Estimation: Theory and Application*. Englewood Cliffs, NJ: Prentice Hall.
+12. **Oppenheim, A.V. & Schafer, R.W. (2010)** *Discrete-Time Signal Processing*. Edisi ke-3. Upper Saddle River, NJ: Pearson.
+13. **Proakis, J.G. & Manolakis, D.G. (2007)** *Digital Signal Processing: Principles, Algorithms, and Applications*. Edisi ke-4. Upper Saddle River, NJ: Pearson.
+14. **Stoica, P. & Moses, R.L. (2005)** *Spectral Analysis of Signals*. Upper Saddle River, NJ: Pearson Prentice Hall.
+15. **Welch, P.D. (1967)** 'The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms', *IEEE Transactions on Audio and Electroacoustics*, 15(2), hlm. 70–73.
