@@ -5,3 +5,4 @@ __pycache__/
 .DS_Store
 Thumbs.db
 Laporan_PSD_Sunspot.md
+psd_sunspot.py

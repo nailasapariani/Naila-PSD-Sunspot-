@@ -13,7 +13,6 @@ Program Python dan Jupyter Notebook untuk menghitung **Power Spectral Density (P
 ```text
 .
 ├── PSD_Sunspot_Autokorelasi.ipynb   # Notebook utama (pengolahan Tahunan, Bulanan & Perbandingan)
-├── psd_sunspot.py                   # Skrip Python standalone + pembuat grafik PNG
 ├── PSD Materi.pdf                   # Modul materi PSD & instruksi Tugas Akhir
 ├── data/
 │   ├── SN_y_tot_V2.0.csv            # Dataset resmi SILSO Sunspot Tahunan (1700–2025)
@@ -63,10 +62,6 @@ pip install numpy matplotlib
 ```
 
 - **Menjalankan Notebook Interaktif:** buka `PSD_Sunspot_Autokorelasi.ipynb` di VS Code atau Jupyter Notebook lalu jalankan **Run All**.
-- **Menjalankan Skrip Python:**
-  ```bash
-  python psd_sunspot.py
-  ```
 
 ## Sumber Data
 - SILSO World Data Center, Royal Observatory of Belgium: https://www.sidc.be/SILSO/datafiles
