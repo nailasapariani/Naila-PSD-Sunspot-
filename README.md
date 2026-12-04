@@ -1,68 +1,178 @@
 # Naila-PSD-Sunspot-
 
-**Tugas Akhir Mata Kuliah Digital Signal Processing (Pengolahan Sinyal Digital)**  
+**Panduan Lengkap Proyek Akhir Digital Signal Processing (Pengolahan Sinyal Digital)**  
 Universitas Padjadjaran — Semester 5  
-**Nama:** Naila Tiara
+**Penulis:** Naila Tiara
 
-Program Python dan Jupyter Notebook untuk menghitung **Power Spectral Density (PSD)** dari sembarang sinyal diskrit melalui **fungsi autokorelasi** (**Teorema Wiener–Khinchin Diskrit**), disertai contoh kasus nyata menggunakan data **Sunspot Tahunan (1700–2025)** dan **Sunspot Bulanan (1749–2026)** dari SILSO (V2.0).
+Repositori ini berisi implementasi program **Power Spectral Density (PSD)** untuk **sembarang sinyal diskrit** melalui **autokorelasi sampel ternormalisasi** (**Teorema Wiener–Khinchin Diskrit**), mengacu langsung pada dua modul kuliah (`Auto Korelasi Materi.pdf` dan `PSD Materi.pdf`), dengan studi kasus data astronomi **Sunspot Tahunan (1700–2025)** dan **Sunspot Bulanan (1749–2026)** dari SILSO (V2.0).
 
 ---
 
-## Struktur Proyek
+## Daftar Isi
+1. [Flowchart Alur Program](#flowchart-alur-program)
+2. [Struktur Repositori](#struktur-repositori)
+3. [Panduan Landasan Teori (Step-by-Step)](#panduan-landasan-teori-step-by-step)
+4. [Panduan Instalasi & Menjalankan Notebook](#panduan-instalasi--menjalankan-notebook)
+5. [Panduan Memakai Fungsi untuk Sembarang Sinyal](#panduan-memakai-fungsi-untuk-sembarang-sinyal)
+6. [Hasil Contoh Kasus: Sunspot Tahunan vs Bulanan](#hasil-contoh-kasus-sunspot-tahunan-vs-bulanan)
+7. [Sumber Data & Referensi](#sumber-data--referensi)
+
+---
+
+## Flowchart Alur Program
+
+Diagram berikut merangkum alur kerja program dari input deret waktu diskrit hingga verifikasi matematis dan visualisasi perbandingan PSD:
+
+![Flowchart Perhitungan PSD melalui Autokorelasi](output/flowchart_psd_autokorelasi.png)
+
+> File gambar flowchart tersedia di [`output/flowchart_psd_autokorelasi.png`](output/flowchart_psd_autokorelasi.png).
+
+---
+
+## Struktur Repositori
 
 ```text
 .
-├── PSD_Sunspot_Autokorelasi.ipynb   # Notebook utama (pengolahan Tahunan, Bulanan & Perbandingan)
-├── Auto Korelasi Materi.pdf         # Modul materi Analisis Autokorelasi Sampel (r_k)
-├── PSD Materi.pdf                   # Modul materi PSD & instruksi Tugas Akhir
+├── README.md                                 # Panduan utama proyek (file ini)
+├── PSD_Sunspot_Autokorelasi.ipynb            # Notebook utama: fungsi umum, Sunspot Tahunan, Bulanan & Perbandingan
+├── Auto Korelasi Materi.pdf                  # Modul kuliah: Analisis Autokorelasi Sampel (r_k)
+├── PSD Materi.pdf                            # Modul kuliah: Power Spectral Density & Tugas Akhir
 ├── data/
-│   ├── SN_y_tot_V2.0.csv            # Dataset resmi SILSO Sunspot Tahunan (1700–2025)
-│   └── SN_m_tot_V2.0.csv            # Dataset resmi SILSO Sunspot Bulanan (1749–2026)
+│   ├── SN_y_tot_V2.0.csv                     # Dataset resmi SILSO Sunspot Tahunan (1700–2025, fs = 1/thn)
+│   └── SN_m_tot_V2.0.csv                     # Dataset resmi SILSO Sunspot Bulanan (1749–2026, fs = 12/thn)
 └── output/
-    ├── psd_sunspot_tahunan.png      # Grafik 3 panel Sunspot Tahunan
-    ├── psd_sunspot_bulanan.png      # Grafik 4 panel Sunspot Bulanan (termasuk dB penuh 0–6 siklus/thn)
-    └── perbandingan_psd_sunspot.png # Grafik perbandingan 3 panel Tahunan vs Bulanan
+    ├── flowchart_psd_autokorelasi.png        # Flowchart alur program PSD via Autokorelasi
+    ├── psd_sunspot_tahunan.png               # Grafik 3 panel hasil pengolahan Sunspot Tahunan
+    ├── psd_sunspot_bulanan.png               # Grafik 4 panel hasil pengolahan Sunspot Bulanan
+    └── perbandingan_psd_sunspot.png          # Grafik perbandingan 3 panel Tahunan vs Bulanan
 ```
 
 ---
 
-## Formulasi Matematis (Teorema Wiener–Khinchin Diskrit)
+## Panduan Landasan Teori (Step-by-Step)
 
-1. **Autokorelasi Sampel Ternormalisasi ($-1 \le r_k \le 1$, $r_0 = 1$):**
-   $$r_k = \frac{\sum_{t=k+1}^{n}(y_t - \bar{y})(y_{t-k} - \bar{y})}{\sum_{t=1}^{n}(y_t - \bar{y})^2}, \qquad \gamma_0 = \frac{1}{n}\sum_{t=1}^{n}(y_t - \bar{y})^2$$
-2. **PSD melalui Autokorelasi (Teorema Wiener–Khinchin Diskrit):**
-   $$S_{xx}(f) = \frac{\gamma_0}{f_s}\sum_{k=-(n-1)}^{n-1} r_k\,e^{-j2\pi f k / f_s}$$
-3. **Hubungan Total Daya Sinyal:**
-   $$P = \int_{-\infty}^{\infty} S_{xx}(f)\,df = \gamma_0, \qquad P_{[f_1, f_2]} = \int_{f_1}^{f_2} S_{xx}(f)\,df$$
+Alur perhitungan di dalam [`PSD_Sunspot_Autokorelasi.ipynb`](PSD_Sunspot_Autokorelasi.ipynb) menggabungkan kedua modul secara berurutan:
+
+### Tahap 1 & 2 — Autokorelasi Sampel Ternormalisasi (`Auto Korelasi Materi.pdf`)
+Untuk deret waktu diskrit $y_1, y_2, \dots, y_n$:
+1. **Rata-rata sampel:**
+   $$\bar{y} = \frac{1}{n}\sum_{t=1}^{n} y_t$$
+2. **Simpangan, penyebut, dan varians ($\gamma_0$):**
+   $$d_t = y_t - \bar{y}, \qquad \text{penyebut} = \sum_{t=1}^{n}(y_t - \bar{y})^2, \qquad \gamma_0 = \frac{1}{n}\sum_{t=1}^{n}(y_t - \bar{y})^2$$
+3. **Autokorelasi sampel ternormalisasi** ($-1 \le r_k \le 1$, $r_0 = 1$, dan simetris $r_{-k} = r_k$):
+   $$r_k = \frac{\sum_{t=k+1}^{n}(y_t - \bar{y})(y_{t-k} - \bar{y})}{\sum_{t=1}^{n}(y_t - \bar{y})^2}, \qquad \gamma_k = \gamma_0 \cdot r_k$$
+
+> **Verifikasi Contoh Soal Modul (`Auto Korelasi Materi.pdf` hal. 2–4):**  
+> Untuk $y = [1, 2, 3, 4, 5, 4, 3, 6, 3, 2, 1]$ ($n = 11$), fungsi `hitung_autokorelasi_sampel(y)` di notebook menghasilkan nilai yang **100% identik** dengan perhitungan manual di PDF:  
+> $\bar{y} = 3{,}0909$, penyebut $= 24{,}9091$, $r_0 = 1{,}0000$, $r_1 = 0{,}3026$, dan $r_2 = -0{,}0262$.
+
+### Tahap 3 & 4 — Teorema Wiener–Khinchin Diskrit & One-Sided PSD (`PSD Materi.pdf`)
+1. **Teorema Wiener–Khinchin Diskrit** pada grid frekuensi $f_i = i \cdot \Delta f$ dengan $M = 2n - 1$ dan $\Delta f = f_s / M$:
+   $$S_{xx}(f) = \frac{1}{f_s}\sum_{k=-(n-1)}^{n-1} \gamma_k\,e^{-j2\pi f k / f_s} = \frac{\gamma_0}{f_s}\sum_{k=-(n-1)}^{n-1} r_k\,e^{-j2\pi f k / f_s}$$
+2. **One-Sided PSD** (untuk sinyal riil pada $0 \le f \le f_s/2$): nilai PSD pada frekuensi positif non-DC ($f > 0$) **dikalikan 2** agar total daya tetap terjaga.
+
+### Tahap 5 — Verifikasi Total Daya, Periodogram, & Daya Pita Frekuensi
+- **Kekekalan Total Daya:**
+  $$P = \int_{-\infty}^{\infty} S_{xx}(f)\,df \approx \sum S_{xx}(f_i)\,\Delta f = \gamma_0$$
+- **Ekuivalensi Periodogram:**
+  $$\hat{S}_{xx}[k] = \frac{1}{f_s N}\left|X[k]\right|^2$$
+- **Daya pada Pita Frekuensi Tertentu $[f_1, f_2]$:**
+  $$P_{[f_1, f_2]} = \int_{f_1}^{f_2} S_{xx}(f)\,df$$
 
 ---
 
-## Ringkasan Hasil Perhitungan
+## Panduan Instalasi & Menjalankan Notebook
+
+### 1. Clone Repositori
+```bash
+git clone https://github.com/nailasapariani/Naila-PSD-Sunspot-.git
+cd Naila-PSD-Sunspot-
+```
+
+### 2. Install Library yang Dibutuhkan
+Pastikan **Python 3.10+** sudah terpasang, lalu install dependensi:
+```bash
+pip install numpy matplotlib jupyter
+```
+
+### 3. Jalankan Notebook
+- **Via VS Code:** buka `PSD_Sunspot_Autokorelasi.ipynb` → pilih kernel Python → klik **Run All**.
+- **Via Jupyter Notebook:**
+  ```bash
+  jupyter notebook PSD_Sunspot_Autokorelasi.ipynb
+  ```
+
+### Peta Bagian di Dalam Notebook (`PSD_Sunspot_Autokorelasi.ipynb`)
+| Bagian | Isi Sel |
+| :--- | :--- |
+| **Bagian 1** | Implementasi fungsi umum (`hitung_autokorelasi_sampel`, `hitung_psd_autokorelasi`, `hitung_psd_periodogram`, `hitung_total_daya`, `hitung_daya_pita`) + verifikasi contoh soal PDF. |
+| **Bagian 2** | Pengolahan khusus **Sunspot Tahunan** (`SN_y_tot_V2.0.csv`, $f_s = 1$/thn): inspeksi data, perhitungan $r_k$ & PSD, daya pita siklus 8–14 thn & modulasi >30 thn, dan plot 3 panel. |
+| **Bagian 3** | Pengolahan khusus **Sunspot Bulanan** (`SN_m_tot_V2.0.csv`, $f_s = 12$/thn): inspeksi data, perhitungan $r_k$ & PSD, daya pita siklus 8–14 thn & frekuensi tinggi >0,5 siklus/thn, dan plot 4 panel (termasuk skala dB penuh $0$–$6$ siklus/thn). |
+| **Bagian 4** | **Perbandingan Tahunan vs Bulanan:** overlay autokorelasi $r_k \in [-1, 1]$, PSD skala linear, PSD skala dB, dan tabel ringkasan metrik. |
+| **Bagian 5** | Kesimpulan utama hasil analisis matematis dan fisis. |
+
+---
+
+## Panduan Memakai Fungsi untuk Sembarang Sinyal
+
+Fungsi di Bagian 1 notebook bersifat umum dan dapat langsung dipakai untuk **sembarang sinyal diskrit** `y` dengan frekuensi sampling `fs`:
+
+```python
+import numpy as np
+
+# Contoh: sembarang sinyal gabungan sinus 5 Hz + noise dengan fs = 100 Hz
+fs = 100.0
+t = np.arange(0, 4.0, 1.0 / fs)
+y = 2.0 * np.sin(2 * np.pi * 5.0 * t) + 0.3 * np.random.default_rng(0).standard_normal(len(t))
+
+# Hitung autokorelasi sampel & PSD via Teorema Wiener-Khinchin
+hasil = hitung_psd_autokorelasi(y, fs=fs, one_sided=True)
+
+print("Autokorelasi r_0 :", hasil["r_pos"][0])
+print("Daya waktu γ_0   :", hasil["gamma_0"])
+print("Integral PSD     :", hasil["daya_psd"])
+```
+
+---
+
+## Hasil Contoh Kasus: Sunspot Tahunan vs Bulanan
+
+### Ringkasan Perbandingan Metrik
 
 | Parameter | Sunspot Tahunan (`1700–2025`) | Sunspot Bulanan (`1749–2026`) |
 | :--- | :---: | :---: |
-| Jumlah Sampel ($N$) | 326 | 3.335 |
+| Jumlah Sampel ($n$) | 326 | 3.335 |
 | Frekuensi Sampling ($f_s$) | 1,0 sampel/tahun | 12,0 sampel/tahun |
 | Batas Nyquist ($f_s/2$) | 0,50 siklus/tahun | 6,00 siklus/tahun |
-| Daya Domain Waktu ($R_{xx}[0]$) | 3.822,3620 | 4.560,3509 |
-| Integral PSD ($\sum S_{xx}[k]\Delta f$) | 3.822,3620 | 4.560,3509 |
-| Frekuensi Puncak ($f_0$) | 0,09063 siklus/tahun | 0,09177 siklus/tahun |
+| Rata-rata Sampel ($\bar{y}$) | 78,8963 | 82,1797 |
+| Autokorelasi Lag 0 ($r_0$) | 1,0000 | 1,0000 |
+| Autokorelasi Lag ~11 Tahun | $r_{11} = 0{,}6410$ | $r_{131} = 0{,}5584$ |
+| Varians / Daya Waktu ($\gamma_0$) | **3.822,3620** | **4.560,3509** |
+| Integral PSD ($\sum S_{xx}\Delta f$) | **3.822,3620** (selisih `3,18e-12`) | **4.560,3509** (selisih `9,91e-11`) |
+| Selisih Maks. vs Periodogram | `1,85e-09` | `1,09e-08` |
+| Frekuensi Puncak ($f_0$) | **0,09063 siklus/tahun** | **0,09177 siklus/tahun** |
 | **Periode Dominan ($1/f_0$)** | **11,03 tahun** | **10,90 tahun** |
-| Daya Pita Siklus 8–14 Tahun | 2.645,03 (69,2%) | 2.811,81 (61,7%) |
+| Daya Pita Siklus 8–14 Tahun | 2.645,03 (**69,2%**) | 2.811,81 (**61,7%**) |
+| Daya Khas Masing-masing | Modulasi >30 thn: **18,1%** | Frekuensi tinggi >0,5: **10,5%** |
 
+### Visualisasi Hasil
+
+#### 1. Pengolahan Data Sunspot Tahunan (`fs = 1 sampel/tahun`)
+![Hasil PSD Sunspot Tahunan](output/psd_sunspot_tahunan.png)
+
+#### 2. Pengolahan Data Sunspot Bulanan (`fs = 12 sampel/tahun`)
+![Hasil PSD Sunspot Bulanan](output/psd_sunspot_bulanan.png)
+
+#### 3. Perbandingan Sunspot Tahunan vs Bulanan
 ![Perbandingan PSD Sunspot Tahunan vs Bulanan](output/perbandingan_psd_sunspot.png)
+
+### Poin Interpretasi Utama
+1. **Validasi Matematis Eksak:** Nilai integral PSD sama persis dengan varians $\gamma_0$ dan ekuivalen dengan Periodogram (galat $\sim 10^{-8}$–$10^{-9}$).
+2. **Deteksi Siklus Matahari (*Schwabe Cycle* ~11 Tahun):** Terkonfirmasi pada dua domain sekaligus — puncak autokorelasi positif berulang di lag $\pm 11$ tahun ($r_{11} = 0{,}6410$ dan $r_{131} = 0{,}5584$) serta puncak tajam PSD di **11,03 tahun** (tahunan) dan **10,90 tahun** (bulanan).
+3. **Pengaruh Frekuensi Sampling ($f_s$):** Data bulanan ($f_s = 12$/thn) memiliki total daya lebih besar (`4.560,35` vs `3.822,36`) karena masih memuat fluktuasi jangka pendek pada $0{,}5 < f \le 6{,}0$ siklus/tahun (**10,5%** total daya) yang sudah ter-rata-ratakan (*low-pass filtered*) pada data tahunan.
 
 ---
 
-## Cara Menjalankan
-
-Pastikan Python 3 dengan `numpy` dan `matplotlib` sudah terpasang:
-
-```bash
-pip install numpy matplotlib
-```
-
-- **Menjalankan Notebook Interaktif:** buka `PSD_Sunspot_Autokorelasi.ipynb` di VS Code atau Jupyter Notebook lalu jalankan **Run All**.
-
-## Sumber Data
-- SILSO World Data Center, Royal Observatory of Belgium: https://www.sidc.be/SILSO/datafiles
+## Sumber Data & Referensi
+1. Modul Mata Kuliah Digital Signal Processing: `Auto Korelasi Materi.pdf` & `PSD Materi.pdf`, Universitas Padjadjaran.
+2. **SILSO World Data Center** — *International Sunspot Number Version 2.0* (`SN_y_tot_V2.0.csv` & `SN_m_tot_V2.0.csv`), Royal Observatory of Belgium, Brussels: https://www.sidc.be/SILSO/datafiles
