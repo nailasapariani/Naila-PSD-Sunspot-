@@ -397,10 +397,10 @@ Dalam kajian heliosfer dan cuaca antariksa, metode analisis spektral seperti PSD
 \section{Alat, Bahan, dan Dataset Observasi}
 Perangkat keras dan lunak yang digunakan dalam pengerjaan projek ini meliputi:
 \begin{enumerate}
-    \item Komputer dengan lingkungan Python 3.12 dan Jupyter Notebook.
+    \item Komputer dengan lingkungan Python 3.10 atau lebih baru dan Jupyter Notebook (dapat dijalankan melalui VS Code maupun Jupyter).
     \item Pustaka \texttt{NumPy} untuk perhitungan numerik, operasi larik, dan FFT pembanding.
     \item Pustaka \texttt{Matplotlib} untuk visualisasi grafik domain waktu, autokorelasi $r_k$, dan PSD skala linear maupun logaritmik (dB).
-    \item Berkas notebook utama \texttt{PSD\_Sunspot\_Autokorelasi.ipynb} yang dapat diakses pada repositori GitHub proyek.
+    \item Berkas notebook utama \texttt{PSD\_Sunspot\_Autokorelasi.ipynb} yang dapat diakses pada repositori GitHub proyek (\url{https://github.com/nailasapariani/Naila-PSD-Sunspot-}), beserta folder \texttt{data/} (dua berkas CSV SILSO) dan \texttt{output/} (grafik hasil pengolahan).
 \end{enumerate}
 
 Dataset observasi yang dianalisis diunduh secara resmi dari \textit{World Data Center SILSO, Royal Observatory of Belgium} (\csilso) dengan dua resolusi pencuplikan seragam tanpa nilai hilang, sebagaimana dirangkum pada Tabel \ref{tab:dataset}.
@@ -490,7 +490,7 @@ Alur kerja keseluruhan algoritma, mulai dari masukan dua dataset sunspot, proses
 \end{figure}
 
 \section{Kode Program}
-Implementasi lengkap kelima fungsi inti pada notebook \texttt{PSD\_Sunspot\_Autokorelasi.ipynb} ditunjukkan pada Kode \ref{lst:program}. Evaluasi eksponen Fourier pada \texttt{hitung\_psd\_autokorelasi} dilakukan per blok 256 frekuensi agar tetap mengikuti persamaan diskrit secara eksplisit namun hemat memori saat memproses data bulanan ($n=3.335$).
+Implementasi lengkap kelima fungsi inti pada notebook \texttt{PSD\_Sunspot\_}\allowbreak\texttt{Autokorelasi.ipynb} ditunjukkan pada Kode \ref{lst:program}. Evaluasi eksponen Fourier pada \texttt{hitung\_psd\_autokorelasi} dilakukan per blok 256 frekuensi agar tetap mengikuti persamaan diskrit secara eksplisit namun hemat memori saat memproses data bulanan ($n=3.335$).
 
 \begin{lstlisting}[caption={Implementasi fungsi autokorelasi sampel dan PSD melalui Teorema Wiener-Khinchin Diskrit},label={lst:program}]
 import numpy as np
@@ -611,12 +611,12 @@ Autokorelasi $r_2$ (lag 2) & $-0{,}0262$ & $-0{,}0262$ \\ \hline
 \end{table}
 
 \section{Pengolahan Data Sunspot Tahunan (1700--2025)}
-Inspeksi awal pada \texttt{SN\_y\_tot\_V2.0.csv} memastikan 326 titik pengamatan memiliki selang seragam tepat 1 tahun tanpa nilai hilang, dengan rentang nilai $0{,}00$ hingga $269{,}30$ SSN dan rata-rata $\bar{y}=78{,}8963$ SSN. Hasil pengolahan tiga panel (domain waktu, autokorelasi sampel $r_k$, dan \textit{one-sided} PSD) ditampilkan pada Gambar \ref{fig:tahunan}.
+Inspeksi awal pada \texttt{SN\_y\_tot\_V2.0.csv} memastikan 326 titik pengamatan memiliki selang seragam tepat 1 tahun tanpa nilai hilang, dengan rentang nilai $0{,}00$ hingga $269{,}30$ SSN, rata-rata $\bar{y}=78{,}8963$ SSN, dan penyebut autokorelasi $\sum_{t=1}^{n}(y_t-\bar{y})^2=1.246.090{,}0156$ (sehingga $\gamma_0=1.246.090{,}0156/326=3.822{,}3620~\SSNsq$). Penanda waktu berkas ini berada di pertengahan tahun (1700,5 hingga 2025,5) dengan selang tunggal 1 tahun. Hasil pengolahan tiga panel (domain waktu, autokorelasi sampel $r_k$, dan \textit{one-sided} PSD) ditampilkan pada Gambar \ref{fig:tahunan}.
 
 \begin{figure}[H]
 \centering
 \figur{psd_sunspot_tahunan.png}{0.92}
-\caption{Hasil pengolahan data sunspot tahunan (1700--2025): (1) sinyal domain waktu, (2) fungsi autokorelasi sampel $r_k\in[-1,1]$, dan (3) \textit{one-sided} PSD pada rentang Nyquist penuh ($0\text{--}0{,}5$ siklus/tahun)}
+\caption{Hasil pengolahan data sunspot tahunan (1700--2025): (1) sinyal domain waktu, (2) fungsi autokorelasi sampel $r_k\in[-1,1]$ pada lag $\pm 50$ tahun, dan (3) \textit{one-sided} PSD pada rentang Nyquist penuh ($0\text{--}0{,}5$ siklus/tahun)}
 \label{fig:tahunan}
 \sumbergambar{(dokumentasi pribadi, 2026)}
 \end{figure}
@@ -630,12 +630,12 @@ Dari Gambar \ref{fig:tahunan} dan hasil numerik program diperoleh beberapa temua
 \end{enumerate}
 
 \section{Pengolahan Data Sunspot Bulanan (1749--2026)}
-Dataset \texttt{SN\_m\_tot\_V2.0.csv} memuat 3.335 titik pengamatan berjarak seragam tepat 1 bulan (Januari 1749 hingga November 2026) tanpa nilai hilang, dengan nilai minimum $0{,}00$, maksimum $398{,}20$, dan rata-rata $\bar{y}=82{,}1797$ SSN. Karena $f_s=12$ sampel/tahun, batas Nyquist mencapai $6{,}00$ siklus/tahun dengan resolusi $\Delta f=12/6669=0{,}001799$ siklus/tahun. Visualisasi empat panel hasil pengolahan data bulanan ditunjukkan pada Gambar \ref{fig:bulanan}.
+Dataset \texttt{SN\_m\_tot\_V2.0.csv} memuat 3.335 titik pengamatan berjarak seragam tepat 1 bulan (Januari 1749 hingga November 2026) tanpa nilai hilang, dengan nilai minimum $0{,}00$, maksimum $398{,}20$, rata-rata $\bar{y}=82{,}1797$ SSN, dan penyebut autokorelasi $\sum_{t=1}^{n}(y_t-\bar{y})^2=15.208.770{,}0898$ (sehingga $\gamma_0=15.208.770{,}0898/3.335=4.560{,}3509~\SSNsq$). Karena $f_s=12$ sampel/tahun, batas Nyquist mencapai $6{,}00$ siklus/tahun dengan resolusi $\Delta f=12/6669=0{,}001799$ siklus/tahun. Visualisasi empat panel hasil pengolahan data bulanan ditunjukkan pada Gambar \ref{fig:bulanan}.
 
 \begin{figure}[H]
 \centering
 \figur{psd_sunspot_bulanan.png}{0.88}
-\caption{Hasil pengolahan data sunspot bulanan (1749--2026): (1) sinyal domain waktu, (2) autokorelasi sampel $r_k$, (3) PSD skala linear ($0\text{--}0{,}5$ siklus/tahun), dan (4) PSD skala dB pada rentang Nyquist penuh ($0\text{--}6{,}0$ siklus/tahun)}
+\caption{Hasil pengolahan data sunspot bulanan (1749--2026): (1) sinyal domain waktu, (2) autokorelasi sampel $r_k$ pada lag $\pm 50$ tahun, (3) PSD skala linear ($0\text{--}0{,}5$ siklus/tahun), dan (4) PSD skala dB pada rentang Nyquist penuh ($0\text{--}6{,}0$ siklus/tahun)}
 \label{fig:bulanan}
 \sumbergambar{(dokumentasi pribadi, 2026)}
 \end{figure}
@@ -681,7 +681,7 @@ Daya pita 8--14 tahun ($\SSNsq$ / \%) & 2.645,03 (69,2\%) & 2.811,81 (61,7\%) \\
 \begin{figure}[H]
 \centering
 \figur{perbandingan_psd_sunspot.png}{0.88}
-\caption{Perbandingan pengolahan sunspot tahunan dan bulanan: (1) autokorelasi sampel ternormalisasi $r_k\in[-1,1]$, (2) PSD skala linear pada $0\text{--}0{,}5$ siklus/tahun, dan (3) PSD skala dB hingga batas Nyquist bulanan $6{,}0$ siklus/tahun}
+\caption{Perbandingan pengolahan sunspot tahunan dan bulanan: (1) autokorelasi sampel ternormalisasi $r_k\in[-1,1]$ pada lag $\pm 35$ tahun, (2) PSD skala linear pada $0\text{--}0{,}5$ siklus/tahun, dan (3) PSD skala dB hingga batas Nyquist bulanan $6{,}0$ siklus/tahun}
 \label{fig:banding}
 \sumbergambar{(dokumentasi pribadi, 2026)}
 \end{figure}
