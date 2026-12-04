@@ -21,11 +21,13 @@ Repositori ini berisi implementasi program **Power Spectral Density (PSD)** untu
 
 ## Flowchart Alur Program
 
-Diagram berikut merangkum alur kerja program dari input deret waktu diskrit hingga verifikasi matematis dan visualisasi perbandingan PSD:
+Diagram alir hitam putih berikut merangkum seluruh tahapan algoritma dari input data sunspot tahunan dan bulanan, perhitungan autokorelasi sampel ternormalisasi ($r_k$), evaluasi Teorema Wiener–Khinchin Diskrit, percabangan *one-sided/two-sided* PSD, hingga verifikasi matematis dan visualisasi perbandingan:
 
-![Flowchart Perhitungan PSD melalui Autokorelasi](output/flowchart_psd_autokorelasi.png)
+<p align="center">
+  <img src="output/flowchart_psd_autokorelasi.png" alt="Flowchart Perhitungan PSD melalui Autokorelasi" width="760">
+</p>
 
-> File gambar flowchart tersedia di [`output/flowchart_psd_autokorelasi.png`](output/flowchart_psd_autokorelasi.png).
+> Berkas gambar flowchart beresolusi tinggi (300 DPI, hitam putih) tersedia di [`output/flowchart_psd_autokorelasi.png`](output/flowchart_psd_autokorelasi.png).
 
 ---
 
@@ -34,6 +36,7 @@ Diagram berikut merangkum alur kerja program dari input deret waktu diskrit hing
 ```text
 .
 ├── README.md                                 # Panduan utama proyek (file ini)
+├── Laporan_PSD_Sunspot.tex                   # Sumber laporan projek akhir (LaTeX)
 ├── PSD_Sunspot_Autokorelasi.ipynb            # Notebook utama: fungsi umum, Sunspot Tahunan, Bulanan & Perbandingan
 ├── Auto Korelasi Materi.pdf                  # Modul kuliah: Analisis Autokorelasi Sampel (r_k)
 ├── PSD Materi.pdf                            # Modul kuliah: Power Spectral Density & Tugas Akhir
@@ -41,7 +44,7 @@ Diagram berikut merangkum alur kerja program dari input deret waktu diskrit hing
 │   ├── SN_y_tot_V2.0.csv                     # Dataset resmi SILSO Sunspot Tahunan (1700–2025, fs = 1/thn)
 │   └── SN_m_tot_V2.0.csv                     # Dataset resmi SILSO Sunspot Bulanan (1749–2026, fs = 12/thn)
 └── output/
-    ├── flowchart_psd_autokorelasi.png        # Flowchart alur program PSD via Autokorelasi
+    ├── flowchart_psd_autokorelasi.png        # Flowchart hitam putih alur program PSD via Autokorelasi
     ├── psd_sunspot_tahunan.png               # Grafik 3 panel hasil pengolahan Sunspot Tahunan
     ├── psd_sunspot_bulanan.png               # Grafik 4 panel hasil pengolahan Sunspot Bulanan
     └── perbandingan_psd_sunspot.png          # Grafik perbandingan 3 panel Tahunan vs Bulanan
