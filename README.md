@@ -19,8 +19,8 @@ Program Python dan Jupyter Notebook untuk menghitung **Power Spectral Density (P
 │   └── SN_m_tot_V2.0.csv            # Dataset resmi SILSO Sunspot Bulanan (1749–2026)
 └── output/
     ├── psd_sunspot_tahunan.png      # Grafik 3 panel Sunspot Tahunan
-    ├── psd_sunspot_bulanan.png      # Grafik 3 panel Sunspot Bulanan
-    └── perbandingan_psd_sunspot.png # Grafik perbandingan Tahunan vs Bulanan (Linear & dB)
+    ├── psd_sunspot_bulanan.png      # Grafik 4 panel Sunspot Bulanan (termasuk dB penuh 0–6 siklus/thn)
+    └── perbandingan_psd_sunspot.png # Grafik perbandingan 3 panel Tahunan vs Bulanan
 ```
 
 ---
@@ -45,9 +45,9 @@ Program Python dan Jupyter Notebook untuk menghitung **Power Spectral Density (P
 | Batas Nyquist ($f_s/2$) | 0,50 siklus/tahun | 6,00 siklus/tahun |
 | Daya Domain Waktu ($R_{xx}[0]$) | 3.822,3620 | 4.560,3509 |
 | Integral PSD ($\sum S_{xx}[k]\Delta f$) | 3.822,3620 | 4.560,3509 |
-| Frekuensi Puncak ($f_0$) | 0,09082 siklus/tahun | 0,09082 siklus/tahun |
-| **Periode Dominan ($1/f_0$)** | **11,01 tahun** | **11,01 tahun** |
-| Daya Pita Siklus 8–14 Tahun | 2.660,80 (69,6%) | 2.823,42 (61,9%) |
+| Frekuensi Puncak ($f_0$) | 0,09063 siklus/tahun | 0,09177 siklus/tahun |
+| **Periode Dominan ($1/f_0$)** | **11,03 tahun** | **10,90 tahun** |
+| Daya Pita Siklus 8–14 Tahun | 2.645,03 (69,2%) | 2.811,81 (61,7%) |
 
 ![Perbandingan PSD Sunspot Tahunan vs Bulanan](output/perbandingan_psd_sunspot.png)
 
