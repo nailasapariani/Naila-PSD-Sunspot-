@@ -13,6 +13,7 @@ Program Python dan Jupyter Notebook untuk menghitung **Power Spectral Density (P
 ```text
 .
 ├── PSD_Sunspot_Autokorelasi.ipynb   # Notebook utama (pengolahan Tahunan, Bulanan & Perbandingan)
+├── Auto Korelasi Materi.pdf         # Modul materi Analisis Autokorelasi Sampel (r_k)
 ├── PSD Materi.pdf                   # Modul materi PSD & instruksi Tugas Akhir
 ├── data/
 │   ├── SN_y_tot_V2.0.csv            # Dataset resmi SILSO Sunspot Tahunan (1700–2025)
@@ -27,12 +28,12 @@ Program Python dan Jupyter Notebook untuk menghitung **Power Spectral Density (P
 
 ## Formulasi Matematis (Teorema Wiener–Khinchin Diskrit)
 
-1. **Autokorelasi Diskrit (*biased*):**
-   $$R_{xx}[m] = \frac{1}{N}\sum_{n} x[n]\,x^*[n - m], \quad m = -(N-1), \dots, +(N-1)$$
-2. **PSD melalui Autokorelasi:**
-   $$S_{xx}(f) = \frac{1}{f_s}\sum_{m=-(N-1)}^{N-1} R_{xx}[m]\,e^{-j2\pi f m / f_s}$$
+1. **Autokorelasi Sampel Ternormalisasi ($-1 \le r_k \le 1$, $r_0 = 1$):**
+   $$r_k = \frac{\sum_{t=k+1}^{n}(y_t - \bar{y})(y_{t-k} - \bar{y})}{\sum_{t=1}^{n}(y_t - \bar{y})^2}, \qquad \gamma_0 = \frac{1}{n}\sum_{t=1}^{n}(y_t - \bar{y})^2$$
+2. **PSD melalui Autokorelasi (Teorema Wiener–Khinchin Diskrit):**
+   $$S_{xx}(f) = \frac{\gamma_0}{f_s}\sum_{k=-(n-1)}^{n-1} r_k\,e^{-j2\pi f k / f_s}$$
 3. **Hubungan Total Daya Sinyal:**
-   $$P = \int_{-\infty}^{\infty} S_{xx}(f)\,df = R_{xx}[0], \qquad P_{[f_1, f_2]} = \int_{f_1}^{f_2} S_{xx}(f)\,df$$
+   $$P = \int_{-\infty}^{\infty} S_{xx}(f)\,df = \gamma_0, \qquad P_{[f_1, f_2]} = \int_{f_1}^{f_2} S_{xx}(f)\,df$$
 
 ---
 
