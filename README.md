@@ -36,7 +36,6 @@ Diagram alir hitam putih berikut merangkum seluruh tahapan algoritma dari input 
 ```text
 .
 ├── README.md                                 # Panduan utama proyek (file ini)
-├── Laporan_PSD_Sunspot.tex                   # Sumber laporan projek akhir (LaTeX)
 ├── PSD_Sunspot_Autokorelasi.ipynb            # Notebook utama: fungsi umum, Sunspot Tahunan, Bulanan & Perbandingan
 ├── Auto Korelasi Materi.pdf                  # Modul kuliah: Analisis Autokorelasi Sampel (r_k)
 ├── PSD Materi.pdf                            # Modul kuliah: Power Spectral Density & Tugas Akhir
